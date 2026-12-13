@@ -15,12 +15,12 @@ public class AgentMovmentController : MonoBehaviour
 
     void Start()
     {
-        MoveToNode(moveToNode);
+        //MoveToNode(moveToNode);
     }
 
     private void FixedUpdate()
     {
-        MoveToNode(moveToNode);
+        //MoveToNode(moveToNode);
     }
     [ContextMenu("Move To Node")]
     private void test()
@@ -35,27 +35,31 @@ public class AgentMovmentController : MonoBehaviour
     }
     private IEnumerator FollowPath(List<Node> Path)
     {
+        Debug.Log("Start FollowPath ");
         Node LastNode = Path[Path.Count - 1];
         Node CurrentNode = Path[0];
         int nodePathindex = 0;
-        while(Vector3.Distance(transform.position,LastNode.positions) <= 1f)
+        while(Vector3.Distance(transform.position,LastNode.positions) >= 1f)
         {
             CurrentNode = Path[nodePathindex];
             yield return StartCoroutine(MoveToNextNode(CurrentNode));
             nodePathindex++;
             yield return null;
         }
+        Debug.Log("end FollowPath ");
         yield return null;
     }
 
     private IEnumerator MoveToNextNode(Node node)
     {
-        while(Vector3.Distance(transform.position, node.positions) <= 1f)
+        Debug.Log("Start MoveToNextNode ");
+        while (Vector3.Distance(transform.position, node.positions) >= 0.5f)
         {
             float step = speed * Time.deltaTime;
             transform.position = Vector3.MoveTowards(transform.position,node.positions, step);
             yield return null;
         }
+        Debug.Log("End MoveToNextNode ");
         yield return null;
     }
 

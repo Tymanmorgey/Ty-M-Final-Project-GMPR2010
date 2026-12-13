@@ -3,19 +3,26 @@ using UnityEngine;
 
 public class NodeManager : MonoBehaviour
 {
-    private Transform thisTransfrom;
+    
+    public List<Node> CurrentPath;
 
     private AStar _aStar;
 
     private void Awake()
     {
-        _aStar = new AStar();
+        
+        _aStar = new AStar(this);
+        FindNodeParents();
     }
+    //private void Start()
+    //{
+        
+    //}
 
     [ContextMenu("Run All Nodes Find Conneted Node")]
     public void FindNodeParents()
     {
-        thisTransfrom = transform;
+        
         int Count = gameObject.transform.childCount;
 
         for(int i = 0; i < Count; i++)
@@ -32,10 +39,27 @@ public class NodeManager : MonoBehaviour
 
     public List<Node> FindPathToNode(Node firstNode,Node LastNode)
     {
-        return _aStar.FindPath(firstNode, LastNode);
+        CurrentPath.Clear();
+        CurrentPath = _aStar.FindPath(firstNode, LastNode);
+        return CurrentPath;
+    }
+
+    public void ResetNodesSearch()
+    {
+        
+        int Count = gameObject.transform.childCount;
+
+        for (int i = 0; i < Count; i++)
+        {
+            if (transform.GetChild(i).TryGetComponent(out Node node))
+            {
+                node.ResetSearch();
+            }
+
+        }
     }
 
 
-    
+
 
 }

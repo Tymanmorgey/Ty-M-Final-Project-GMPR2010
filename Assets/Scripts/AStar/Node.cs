@@ -18,6 +18,7 @@ public class Node : MonoBehaviour
 
     public float Gcost;
     public float Hcost;
+    public float Fcost;
 
 
     private CapsuleCollider nodeCollider;
@@ -75,7 +76,18 @@ public class Node : MonoBehaviour
 
     public float CalculateFCost()
     {
-        return Gcost + Hcost;
+        Fcost = Gcost + Hcost;
+        return Fcost;
+    }
+
+    public void ResetSearch()
+    {
+        Gcost = float.MaxValue;
+        Hcost = 0;
+        Fcost = float.MaxValue;
+        isOpen = false;
+        isClosed = false;
+        parent = null;
     }
 
 

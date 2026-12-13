@@ -4,9 +4,11 @@ using UnityEngine;
 
 public class AStar
 {
-    public AStar getAStar()
+
+    private NodeManager nodeManager;
+    public AStar(NodeManager manager)
     {
-        return this;
+        this.nodeManager = manager;
     }
 
 
@@ -19,12 +21,12 @@ public class AStar
 
 
 
-        //navigationGrid.ResetSearch();
+        nodeManager.ResetNodesSearch();
 
         startNode.Gcost = 0;
         startNode.Hcost = CalculateHexDistance(startNode, goalNode);
         startNode.CalculateFCost();
-        //startNode.IsOpen = true;
+        startNode.isOpen = true;
 
         openNode.Add(startNode);
 
