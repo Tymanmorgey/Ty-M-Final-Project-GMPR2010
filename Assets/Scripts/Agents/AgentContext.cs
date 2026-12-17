@@ -3,10 +3,8 @@ using UnityEngine;
 
 public sealed  class AgentContext : MonoBehaviour
 {
-    public Transform VisiblePlayer { get; set; }
-    public Transform VisibleSword { get; set; }
-    public Transform VisibleChest { get; set; }
-    public Transform VisableCoin { get; set; }
+    public Transform CurrentObjective { get; set; }
+    
 
     
     //public List<CardinalDirection> AvailableDirections { get; } = new();
@@ -17,8 +15,6 @@ public sealed  class AgentContext : MonoBehaviour
     
     public void ClearPerception()
     {
-        VisiblePlayer = null;
-        VisibleSword = null;
-        VisibleChest = null;
+        CurrentObjective = null;
     }
 }

@@ -5,10 +5,13 @@ using UnityEngine;
 
 public class AgentMovmentController : MonoBehaviour
 {
-    [SerializeField] Node moveToNode;
-    [SerializeField] Node StartToNode;
     [SerializeField] float speed;
     [SerializeField] NodeManager _nodeManager;
+
+
+    public Node moveToNode;
+    private Node StartToNode;
+
 
     
 
@@ -22,14 +25,15 @@ public class AgentMovmentController : MonoBehaviour
     {
         //MoveToNode(moveToNode);
     }
-    [ContextMenu("Move To Node")]
-    private void test()
+    //[ContextMenu("Move To Node")]
+    //private void test()
+    //{
+    //    //MoveToNode(moveToNode);
+    //}
+
+    public void MoveToNode(Node endNode)
     {
-        MoveToNode(moveToNode);
-    }
-    private void MoveToNode(Node endNode)
-    {
-        List<Node> path = _nodeManager.FindPathToNode(StartToNode,endNode);
+        List<Node> path = _nodeManager.FindPathToNode(FindStartingNode(), endNode);
         StartCoroutine(FollowPath(path));
 
     }
@@ -49,7 +53,6 @@ public class AgentMovmentController : MonoBehaviour
         Debug.Log("end FollowPath ");
         yield return null;
     }
-
     private IEnumerator MoveToNextNode(Node node)
     {
         Debug.Log("Start MoveToNextNode ");
@@ -61,6 +64,41 @@ public class AgentMovmentController : MonoBehaviour
         }
         Debug.Log("End MoveToNextNode ");
         yield return null;
+    }
+
+    public Node FindStartingNode()
+    {
+        //nodeCollider = gameObject.GetComponent<CapsuleCollider>();
+        Vector3 center = transform.position;
+        float radius = 10;
+        List<Node> nodes = new List<Node>();
+
+        Collider[] alloverlapColliders = Physics.OverlapSphere(center, radius);
+        float ClosesNodeDis = 1000;
+        Node ClosesNode = null;
+
+
+        foreach (Collider collider in alloverlapColliders)
+        {
+
+
+            if (collider.gameObject.layer == 6)
+            {
+                if (collider.gameObject == this.gameObject) continue;
+                if (collider.TryGetComponent(out Node node))
+                {
+                    Vector3 dir = (node.transform.position - transform.position).normalized;
+
+                    if(Vector3.Distance(transform.position, node.transform.position) < ClosesNodeDis)
+                    {
+                        ClosesNode = node;
+                    }
+                }
+            }
+        }
+        return ClosesNode;
+        
+
     }
 
 

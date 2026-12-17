@@ -3,8 +3,10 @@ using UnityEngine;
 
 public class NodeManager : MonoBehaviour
 {
+    [SerializeField] int MaxConnection;
     
     public List<Node> CurrentPath;
+    
 
     private AStar _aStar;
 
@@ -24,12 +26,13 @@ public class NodeManager : MonoBehaviour
     {
         
         int Count = gameObject.transform.childCount;
+        
 
         for(int i = 0; i < Count; i++)
         {
             if(transform.GetChild(i).TryGetComponent(out Node node))
             {
-                node.FindNodeParents();
+                node.FindNodeParents(MaxConnection);
             }
             
         }
@@ -51,6 +54,7 @@ public class NodeManager : MonoBehaviour
 
         for (int i = 0; i < Count; i++)
         {
+
             if (transform.GetChild(i).TryGetComponent(out Node node))
             {
                 node.ResetSearch();
