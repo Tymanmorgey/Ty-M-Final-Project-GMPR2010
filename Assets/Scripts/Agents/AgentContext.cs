@@ -3,18 +3,38 @@ using UnityEngine;
 
 public sealed  class AgentContext : MonoBehaviour
 {
-    public Transform CurrentObjective { get; set; }
-    
+    public GameObject CurrentObjectivePos { get; set; }
 
-    
+    public Objective CurrentObjective { get; set; }
+
+    public int BatterPower = 100;
+
+    private void Awake()
+    {
+        BatterPower = 100;
+    }
+
+
+
     //public List<CardinalDirection> AvailableDirections { get; } = new();
 
 
 
 
-    
+
     public void ClearPerception()
     {
         CurrentObjective = null;
+    }
+
+    public void DrainPower(int Amount)
+    {
+        
+        BatterPower = Mathf.Clamp(BatterPower, 1, 100) - Amount;
+    }
+
+    public void AddPower(int Amount)
+    {
+        BatterPower = Mathf.Clamp(BatterPower, 1, 100) + Amount;
     }
 }

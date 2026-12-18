@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using static Objective;
 
@@ -33,6 +34,24 @@ public class ALLObjective :MonoBehaviour
                     Debug.Log("Found");
                     return component;
                 }
+            }
+        }
+        return null;
+    }
+
+    public Objective FindObjective(ObjectiveType objectiveType, string InterfaceString)
+    {
+        foreach (Objective objective in AllTheObjective)
+        {
+            if (objective.ThisobjectiveType == objectiveType)
+            {
+                if (Iinterface.GetInterfaceOnObject(InterfaceString, objective.gameObject))
+                {
+                    return objective;
+
+                }
+                
+                
             }
         }
         return null;

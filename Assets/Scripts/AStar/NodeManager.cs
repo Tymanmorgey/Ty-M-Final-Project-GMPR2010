@@ -3,15 +3,26 @@ using UnityEngine;
 
 public class NodeManager : MonoBehaviour
 {
+
+    public static NodeManager _instance;
     [SerializeField] int MaxConnection;
     
     public List<Node> CurrentPath;
+
+    public List<Node> ExtraNodes = new List<Node>();
     
 
     private AStar _aStar;
 
     private void Awake()
     {
+        if(_instance != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        _instance = this;
         
         _aStar = new AStar(this);
         FindNodeParents();
@@ -35,6 +46,10 @@ public class NodeManager : MonoBehaviour
                 node.FindNodeParents(MaxConnection);
             }
             
+        }
+        foreach(Node node in ExtraNodes)
+        {
+            node.FindNodeParents(MaxConnection);
         }
         Debug.Log("Find All Conneted Nodes Done");
     }
@@ -61,6 +76,19 @@ public class NodeManager : MonoBehaviour
             }
 
         }
+        foreach (Node node in ExtraNodes)
+        {
+            node.ResetSearch();
+        }
+    }
+
+    public void addNode(Node node)
+    {
+        //if (ExtraNodes.Count == 0) return;
+        if (ExtraNodes.Contains(node)) return;
+
+        ExtraNodes.Add(node);
+        //node.transform.parent = gameObject.transform;
     }
 
 

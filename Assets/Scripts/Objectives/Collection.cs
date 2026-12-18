@@ -1,18 +1,16 @@
 using UnityEngine;
 
-public class Collectable : AgentController
+public class Collectable : Objective
 {
-
-    public AgentType agentType = AgentType.None;
-    public GameObject CollectedObject;
-
+    // can it be PickedUp
+    public bool CanBeCollected;
 
 
 
-    public override void SetState()
-    {
 
-    }
+
+
+    
 
 
 

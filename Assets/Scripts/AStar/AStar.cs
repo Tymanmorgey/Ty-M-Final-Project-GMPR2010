@@ -51,6 +51,7 @@ public class AStar
             foreach (Node CurrentNeigbourNode in currentNode.connetedNodes)
             {
                 if (CurrentNeigbourNode.isClosed) continue;
+                if (CurrentNeigbourNode.isCantUse) continue;
 
                 float candidateGCost = currentNode.Gcost + CalculateHexDistance(currentNode, CurrentNeigbourNode);
 

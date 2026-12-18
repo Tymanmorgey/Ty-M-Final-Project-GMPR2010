@@ -1,3 +1,4 @@
+using Mono.Cecil;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,6 +8,8 @@ public class Objective : MonoBehaviour
     [Space]
     public ObjectiveType ThisobjectiveType = ObjectiveType.NONE;
     [Space]
+
+    
     
 
     public Node ObjectiveNode;
@@ -16,6 +19,8 @@ public class Objective : MonoBehaviour
     private Vector3 Location;
     
     public Vector3 GetLocation { get => Location; }
+
+
 
     private void Awake()
     {
@@ -31,6 +36,9 @@ public class Objective : MonoBehaviour
 
 
     }
+
+
+    
 
     public void FindNode()
     {
@@ -72,5 +80,9 @@ public class Objective : MonoBehaviour
 
     }
 
-    
+    public void CantUsesNodeInPath(bool b)
+    {
+        // true means A* can't Uses this Node in pathFinding;
+        ObjectiveNode.isCantUse = b;
+    }
 }

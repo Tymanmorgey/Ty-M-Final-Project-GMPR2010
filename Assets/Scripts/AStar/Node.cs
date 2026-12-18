@@ -5,17 +5,21 @@ using UnityEngine;
 
 public class Node : MonoBehaviour
 {
+    [SerializeField] bool AddToManagerAtStart;
     public int gridX;
     public int gridY;
 
     public bool IsWall;
-    public Vector3 positions;
+    //private Vector3 pos
+    public Vector3 positions { get => transform.position; }
 
     public Node[] connetedNodes;
     public Node parent;
 
     public bool isOpen;
     public bool isClosed;
+
+    public bool isCantUse;
 
     public float Gcost;
     public float Hcost;
@@ -33,10 +37,16 @@ public class Node : MonoBehaviour
     
     private void Awake()
     {
-        positions = transform.position;
+        //pos = transform.position;
         nodeCollider = gameObject.GetComponent<CapsuleCollider>();
     }
-    
+
+    //private void Start()
+    //{
+    //    if (AddtoManagerAtStart)
+    //        NodeManager._instance.addNode(this);
+    //}
+
     public void FindNodeParents(int Max)
     {
 
@@ -65,6 +75,11 @@ public class Node : MonoBehaviour
                     if (!Physics.Raycast(gameObject.transform.position, dir, out RaycastHit hit, 15, layerMask))
                     {
                         nodes.Add(node);
+                        if (node.AddToManagerAtStart)
+                        {
+                            node.FindNodeParents();
+                            node.AddthisNodeToManager();
+                        }
                         Loops++;
                         //Debug.Log(hit.transform.name);
 
@@ -75,6 +90,7 @@ public class Node : MonoBehaviour
             }
         }
         connetedNodes = nodes.ToArray();
+
 
     }
     [ContextMenu("Find Conneted Node")]
@@ -125,7 +141,10 @@ public class Node : MonoBehaviour
 
     }
 
-
+    public void AddthisNodeToManager()
+    {
+        NodeManager._instance.addNode(this);
+    }
 
 
 

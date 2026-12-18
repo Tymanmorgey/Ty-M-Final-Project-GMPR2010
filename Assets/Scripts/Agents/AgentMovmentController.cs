@@ -5,25 +5,41 @@ using UnityEngine;
 
 public class AgentMovmentController : MonoBehaviour
 {
+    
     [SerializeField] float speed;
     [SerializeField] NodeManager _nodeManager;
-
+    private AgentController agentController;
 
     public Node moveToNode;
-    private Node StartToNode;
+    public Node StartToNode;
 
+    private bool WaitingforPath = true;
+    private Coroutine MovingCo;
 
-    
+    private void Awake()
+    {
+        agentController = gameObject.GetComponent<AgentController>();
+    }
+
 
 
     void Start()
     {
         //MoveToNode(moveToNode);
+        Invoke("Set", 3);
+    }
+
+    void Set()
+    {
+        WaitingforPath = false;
+
     }
 
     private void FixedUpdate()
     {
-        //MoveToNode(moveToNode);
+        if (WaitingforPath) return;
+
+        agentController.SetState();
     }
     //[ContextMenu("Move To Node")]
     //private void test()
@@ -31,10 +47,15 @@ public class AgentMovmentController : MonoBehaviour
     //    //MoveToNode(moveToNode);
     //}
 
+    
     public void MoveToNode(Node endNode)
     {
+        if (endNode.isCantUse) return;
         List<Node> path = _nodeManager.FindPathToNode(FindStartingNode(), endNode);
-        StartCoroutine(FollowPath(path));
+        if(MovingCo == null)
+        {
+            MovingCo = StartCoroutine(FollowPath(path));
+        }
 
     }
     private IEnumerator FollowPath(List<Node> Path)
@@ -51,12 +72,13 @@ public class AgentMovmentController : MonoBehaviour
             yield return null;
         }
         Debug.Log("end FollowPath ");
+        MovingCo = null;
         yield return null;
     }
     private IEnumerator MoveToNextNode(Node node)
     {
         Debug.Log("Start MoveToNextNode ");
-        while (Vector3.Distance(transform.position, node.positions) >= 0.5f)
+        while (Vector3.Distance(transform.position, node.positions) >= 0.7f)
         {
             float step = speed * Time.deltaTime;
             transform.position = Vector3.MoveTowards(transform.position,node.positions, step);
@@ -92,6 +114,7 @@ public class AgentMovmentController : MonoBehaviour
                     if(Vector3.Distance(transform.position, node.transform.position) < ClosesNodeDis)
                     {
                         ClosesNode = node;
+                        StartToNode = node;
                     }
                 }
             }
