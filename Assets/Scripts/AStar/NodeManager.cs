@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class NodeManager : MonoBehaviour
@@ -25,16 +26,17 @@ public class NodeManager : MonoBehaviour
         _instance = this;
         
         _aStar = new AStar(this);
+        //FindNodeParents();
+    }
+    private void Start()
+    {
         FindNodeParents();
     }
-    //private void Start()
-    //{
-        
-    //}
 
     [ContextMenu("Run All Nodes Find Conneted Node")]
     public void FindNodeParents()
     {
+
         
         int Count = gameObject.transform.childCount;
         
@@ -47,10 +49,14 @@ public class NodeManager : MonoBehaviour
             }
             
         }
-        foreach(Node node in ExtraNodes)
+        for(int i = 0; i < ExtraNodes.Count; i++)
         {
-            node.FindNodeParents(MaxConnection);
+            ExtraNodes[i].FindNodeParents(MaxConnection);
         }
+        //foreach(Node node in ExtraNodes)
+        //{
+        //    node.FindNodeParents(MaxConnection);
+        //}
         Debug.Log("Find All Conneted Nodes Done");
     }
 
@@ -78,10 +84,14 @@ public class NodeManager : MonoBehaviour
             }
 
         }
-        foreach (Node node in ExtraNodes)
+        for (int i = 0; i < ExtraNodes.Count; i++)
         {
-            node.ResetSearch();
+            ExtraNodes[i].ResetSearch();
         }
+        //foreach (Node node in ExtraNodes)
+        //{
+        //    node.ResetSearch();
+        //}
     }
 
     public void addNode(Node node)

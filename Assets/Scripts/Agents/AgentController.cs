@@ -10,12 +10,14 @@ public class AgentController : MonoBehaviour
     public enum AgentType { None,Colloctor,Builder,Breaker}
   
 
-    public enum AgentStates {Wait,DoingJob,Charging}
+    public enum AgentStates {Wait,Working,MovingToCharger,Charging}
 
     public AgentStates currentAgentStates = AgentStates.Wait;
 
     protected AgentContext agentContext;
     protected AgentMovmentController agentMovmentController;
+
+    
 
     private void Awake()
     {
@@ -28,7 +30,18 @@ public class AgentController : MonoBehaviour
     }
 
 
+    public void CheckState()
+    {
+        if (currentAgentStates == AgentStates.Wait || currentAgentStates == AgentStates.Working)
+        {
+            SetState();
+        }
+        if(currentAgentStates == AgentStates.MovingToCharger)
+        {
+            MoveToCharger();
+        }
 
+    }
 
     // this Will Dicide Where it will Move
     public virtual void SetState()
@@ -36,7 +49,7 @@ public class AgentController : MonoBehaviour
 
     }
     //Set What Node To Move
-    public bool SetDestination(ObjectiveType objectiveType, string Iinterfacetype)
+    public bool SetDestination(ObjectiveType objectiveType, string Iinterfacetype,bool stopAll)
     {
         if(JobNode(objectiveType, Iinterfacetype) == null)
         {
@@ -45,7 +58,10 @@ public class AgentController : MonoBehaviour
         Node node = JobNode(objectiveType, Iinterfacetype);
         if (node.isCantUse || node == null) return false;
         agentContext.CurrentObjective = node.transform.parent.gameObject.GetComponent<Objective>();
-        agentMovmentController.MoveToNode(node);
+        if (stopAll)
+            agentMovmentController.MoveToNode(node,stopAll);
+        else
+            agentMovmentController.MoveToNode(node);
         return true;
     }
 
@@ -71,7 +87,22 @@ public class AgentController : MonoBehaviour
 
     protected void MoveToCharger()
     {
+        if (currentAgentStates == AgentStates.MovingToCharger && !agentContext.MovingToCharger)
+        {
+            SetDestination(ObjectiveType.Charger, "ICharger", true);
+            agentContext.MovingToCharger = true;
 
+            return;
+        }
+        if (AgentAtDestination(agentContext.CurrentObjective))
+        {
+            agentContext.BatterPower = agentContext.BatterPower = 100;
+            currentAgentStates = AgentStates.Wait;
+            agentContext.MovingToCharger = false;
+        }
+
+
+        
     }
 
 

@@ -23,7 +23,7 @@ public class Builder : MonoBehaviour,IBuild
     public bool IsBuildDone()
     {
         if (buildProgress >= MaxBuild) return true;
-        objective.ObjectiveNode.isCantUse = true;
+        //objective.ObjectiveNode.isCantUse = true;
         return false;
         
     }

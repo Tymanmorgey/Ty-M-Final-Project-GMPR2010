@@ -16,10 +16,11 @@ public class CollectionAgent : AgentController
 
     public override void SetState()
     {
-        if(agentContext.BatterPower < 10)
+        currentAgentStates = AgentStates.Working;
+        if (agentContext.BatterPower < 10)
         {
-            currentAgentStates = AgentStates.Charging;
-            MoveToCharger();
+            currentAgentStates = AgentStates.MovingToCharger;
+            //MoveToCharger();
             return;
 
         }
@@ -37,7 +38,7 @@ public class CollectionAgent : AgentController
 
         if (IsHoldingObject && !MovingToPile)
         {
-            MovingToPile = SetDestination(Objective.ObjectiveType.Collect, "ICollectionPile");
+            MovingToPile = SetDestination(Objective.ObjectiveType.Collect, "ICollectionPile", false);
             
             return;
         }
@@ -47,7 +48,7 @@ public class CollectionAgent : AgentController
             if (!IsMovingToHoldObject)
             {
                  
-                 if(SetDestination(Objective.ObjectiveType.Collect, "ICollectable"))
+                 if(SetDestination(Objective.ObjectiveType.Collect, "ICollectable", false))
                  {
 
                     IsMovingToHoldObject = true;
@@ -90,8 +91,6 @@ public class CollectionAgent : AgentController
     {
         HoldingObject = null;
         IsHoldingObject = HoldingObject;
-
-
         agentContext.CurrentObjective = null;
 
     }

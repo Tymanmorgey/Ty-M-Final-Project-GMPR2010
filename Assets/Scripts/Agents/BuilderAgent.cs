@@ -20,14 +20,13 @@ public class BuilderAgent : AgentController
    
 
 
-
-
     public override void SetState()
     {
+        currentAgentStates = AgentStates.Working;
         if (agentContext.BatterPower < 10)
         {
-            currentAgentStates = AgentStates.Charging;
-            MoveToCharger();
+            currentAgentStates = AgentStates.MovingToCharger;
+            //MoveToCharger();
             return;
         }
 
@@ -42,7 +41,7 @@ public class BuilderAgent : AgentController
 
         if(!IsMovingToCollectionPile && !HasMaterial)
         {
-            if(SetDestination(Objective.ObjectiveType.Collect, "ICollectionPile"))
+            if(SetDestination(Objective.ObjectiveType.Collect, "ICollectionPile",false))
             {
                 IsMovingToCollectionPile = true;
             }
@@ -63,7 +62,7 @@ public class BuilderAgent : AgentController
 
         if(!IsMovingToBuild && HasMaterial)
         {
-            if(SetDestination(Objective.ObjectiveType.Build, "IBuild"))
+            if(SetDestination(Objective.ObjectiveType.Build, "IBuild", false))
             {
                 IsMovingToBuild = true;
                 return;
@@ -94,14 +93,6 @@ public class BuilderAgent : AgentController
 
         IsBuilding = false;
         HasMaterial = false;
-
-
-        
-            
-        
-
-        
-
     }
 
     // move To CollectionPile

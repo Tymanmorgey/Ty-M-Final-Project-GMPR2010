@@ -7,11 +7,19 @@ public sealed  class AgentContext : MonoBehaviour
 
     public Objective CurrentObjective { get; set; }
 
+    public Objective Objective;
+
     public int BatterPower = 100;
+
+    public bool MovingToCharger;
 
     private void Awake()
     {
         BatterPower = 100;
+    }
+    private void Update()
+    {
+        Objective = CurrentObjective;
     }
 
 

@@ -39,7 +39,7 @@ public class AgentMovmentController : MonoBehaviour
     {
         if (WaitingforPath) return;
 
-        agentController.SetState();
+        agentController.CheckState();
     }
     //[ContextMenu("Move To Node")]
     //private void test()
@@ -57,6 +57,21 @@ public class AgentMovmentController : MonoBehaviour
         
         if (MovingCo == null)
         {
+            MovingCo = StartCoroutine(FollowPath(path));
+        }
+
+    }
+
+    public void MoveToNode(Node endNode,bool stop)
+    {
+        if (endNode.isCantUse) return;
+        List<Node> path = _nodeManager.FindPathToNode(FindStartingNode(), endNode);
+        if (path == null) return;
+
+
+        if (MovingCo == null)
+        {
+            this.StopAllCoroutines();
             MovingCo = StartCoroutine(FollowPath(path));
         }
 
