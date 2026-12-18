@@ -38,6 +38,10 @@ public class AgentController : MonoBehaviour
     //Set What Node To Move
     public bool SetDestination(ObjectiveType objectiveType, string Iinterfacetype)
     {
+        if(JobNode(objectiveType, Iinterfacetype) == null)
+        {
+            return false;
+        }
         Node node = JobNode(objectiveType, Iinterfacetype);
         if (node.isCantUse || node == null) return false;
         agentContext.CurrentObjective = node.transform.parent.gameObject.GetComponent<Objective>();
@@ -60,6 +64,7 @@ public class AgentController : MonoBehaviour
     private Node JobNode(ObjectiveType objectiveType, string Iinterfacetype)
     {
         Objective ob = ALLObjective.Instance.FindObjective(objectiveType, Iinterfacetype);
+        if (ob == null) return null;
         return ob.ObjectiveNode;
     }
 

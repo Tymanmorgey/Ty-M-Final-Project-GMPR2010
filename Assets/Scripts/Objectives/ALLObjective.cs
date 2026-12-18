@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.ComponentModel;
 using Unity.VisualScripting;
 using UnityEngine;
 using static Objective;
@@ -31,8 +32,11 @@ public class ALLObjective :MonoBehaviour
             {
                 if(objective.TryGetComponent(out Objective component))
                 {
-                    Debug.Log("Found");
-                    return component;
+                    if (!component.ObjectiveNode.isCantUse)
+                    {
+                        Debug.Log("Found");
+                        return component;
+                    }
                 }
             }
         }
@@ -47,7 +51,11 @@ public class ALLObjective :MonoBehaviour
             {
                 if (Iinterface.GetInterfaceOnObject(InterfaceString, objective.gameObject))
                 {
+                    if (objective.ObjectiveNode.isCantUse) continue;
+                    
+                    Debug.Log("Found");
                     return objective;
+                    
 
                 }
                 

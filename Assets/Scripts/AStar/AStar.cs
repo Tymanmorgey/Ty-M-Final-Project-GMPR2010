@@ -5,6 +5,8 @@ using UnityEngine;
 public class AStar
 {
 
+    private bool isMakingPath = false;
+
     private NodeManager nodeManager;
     public AStar(NodeManager manager)
     {
@@ -14,6 +16,9 @@ public class AStar
 
     public List<Node> FindPath(Node startNode, Node goalNode)
     {
+        if (isMakingPath) return null;
+        isMakingPath = true;
+
         //if(startNode.)
 
         List<Node> openNode = new List<Node>();
@@ -37,6 +42,7 @@ public class AStar
 
             if (currentNode == goalNode)
             {
+                isMakingPath = false;
                 return ReconstructPath(goalNode);
             }
 
@@ -73,7 +79,8 @@ public class AStar
                 }
             }
         }
-
+        nodeManager.ResetNodesSearch();
+        isMakingPath = false;
         return new List<Node>();
 
     }

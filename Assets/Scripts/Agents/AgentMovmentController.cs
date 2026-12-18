@@ -52,7 +52,10 @@ public class AgentMovmentController : MonoBehaviour
     {
         if (endNode.isCantUse) return;
         List<Node> path = _nodeManager.FindPathToNode(FindStartingNode(), endNode);
-        if(MovingCo == null)
+        if (path == null) return;
+
+        
+        if (MovingCo == null)
         {
             MovingCo = StartCoroutine(FollowPath(path));
         }
@@ -66,6 +69,7 @@ public class AgentMovmentController : MonoBehaviour
         int nodePathindex = 0;
         while(Vector3.Distance(transform.position,LastNode.positions) >= 1f)
         {
+            
             CurrentNode = Path[nodePathindex];
             yield return StartCoroutine(MoveToNextNode(CurrentNode));
             nodePathindex++;

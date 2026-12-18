@@ -57,13 +57,15 @@ public class NodeManager : MonoBehaviour
 
     public List<Node> FindPathToNode(Node firstNode,Node LastNode)
     {
-        CurrentPath.Clear();
-        CurrentPath = _aStar.FindPath(firstNode, LastNode);
-        return CurrentPath;
+        //CurrentPath.Clear();
+        //CurrentPath = _aStar.FindPath(firstNode, LastNode);
+        //return CurrentPath;
+        return _aStar.FindPath(firstNode, LastNode);
     }
 
     public void ResetNodesSearch()
     {
+        
         
         int Count = gameObject.transform.childCount;
 
